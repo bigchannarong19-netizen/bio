@@ -1,624 +1,315 @@
+
+
 <!DOCTYPE html>
+
 <html lang="th">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phytohormones — ฮอร์โมนพืช</title>
-    <style>
-         :root {
-            --bg-light: #f0fdf4;
-            --bg-dark: #052e16;
-            --text-light: #1f2937;
-            --text-dark: #e2e8f0;
-            --accent-green: #16a34a;
-            --accent-green-dark: #065f46;
-            --accent-green-light: #bbf7d0;
-        }
-        
-        body {
-            margin: 0;
-            font-family: "Segoe UI", sans-serif;
-            background: var(--bg-light);
-            color: var(--text-light);
-            transition: all 0.3s ease;
-        }
-        
-        body.dark {
-            background: var(--bg-dark);
-            color: var(--text-dark);
-        }
-        
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-        }
-        
-        body.dark nav {
-            background: rgba(5, 46, 22, 0.9);
-        }
-        
-        nav h1 {
-            margin: 0;
-            color: var(--accent-green-dark);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 1rem;
-            margin: 0;
-            padding: 0;
-        }
-        
-        nav ul li a {
-            text-decoration: none;
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            font-weight: 500;
-            color: var(--text-light);
-        }
-        
-        body.dark nav ul li a {
-            color: var(--text-dark);
-        }
-        
-        nav ul li a:hover {
-            background: var(--accent-green);
-            color: white;
-        }
-        
-        nav button {
-            background: var(--accent-green-dark);
-            color: white;
-            border: none;
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        
-        section {
-            padding: 6rem 2rem;
-            min-height: 100vh;
-            display: none;
-        }
-        
-        section.active {
-            display: block;
-            animation: fadeIn 0.6s ease;
-        }
-        
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .hero {
-            text-align: center;
-        }
-        
-        .hero h2 {
-            font-size: 2rem;
-            margin-top: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 800px;
-            margin: 1rem auto;
-            line-height: 1.7;
-        }
-        
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1rem;
-        }
-        
-        .card {
-            padding: 2rem;
-            border-radius: 14px;
-            text-align: center;
-            background: linear-gradient(135deg, var(--accent-green-light), white);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            cursor: pointer;
-            font-size: 1.2rem;
-            font-weight: bold;
-        }
-        
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-        }
-        
-        #hormone-detail {
-            display: none;
-            max-width: 800px;
-            margin: auto;
-        }
-        
-        .hormone-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-            animation: fadeInScale 0.6s ease;
-            border-left: 12px solid var(--accent-green);
-            position: relative;
-        }
-        
-        .hormone-icon img {
-            width: 200px;
-            height: 200px;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto;
-        }
-        
-        .hormone-card h3 {
-            text-align: center;
-            margin-bottom: 1rem;
-        }
-        
-        .hormone-card p {
-            margin: 0.8rem 0;
-            line-height: 1.6;
-        }
-        
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: scale(0.9) translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-        
-        .back-btn {
-            background: var(--accent-green-dark);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 6px;
-            cursor: pointer;
-            position: absolute;
-            bottom: 1rem;
-            right: 1rem;
-            transition: all 0.3s ease;
-        }
-        
-        .back-btn:hover {
-            background: var(--accent-green);
-            transform: scale(1.08);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-        }
-        
-        .quiz {
-            text-align: center;
-            max-width: 800px;
-            margin: auto;
-            background: linear-gradient(135deg, var(--accent-green-dark), var(--accent-green));
-            color: white;
-            border-radius: 16px;
-            padding: 2rem;
-        }
-        
-        .quiz button {
-            margin: 0.5rem;
-            padding: 0.8rem 1.2rem;
-            border: none;
-            border-radius: 8px;
-            background: white;
-            color: var(--accent-green-dark);
-            font-weight: bold;
-            cursor: pointer;
-        }
-        
-        .quiz button:hover {
-            background: var(--accent-green-dark);
-            color: white;
-        }
-        
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background: var(--accent-green-dark);
-            color: white;
-        }
-        /* Intro */
-        
-        #intro {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-            background: var(--bg-light);
-        }
-        
-        #intro .intro-box {
-            background: white;
-            padding: 2rem 3rem;
-            border-radius: 14px;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-            text-align: center;
-            max-width: 400px;
-        }
-        
-        #intro img {
-            width: 120px;
-            height: auto;
-            margin-bottom: 1rem;
-        }
-        
-        #intro input {
-            padding: 0.6rem 1rem;
-            font-size: 1rem;
-            margin-top: 1rem;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            width: 100%;
-        }
-        
-        #intro button {
-            margin-top: 1rem;
-            padding: 0.6rem 1.2rem;
-            background: var(--accent-green);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            width: 100%;
-        }
-        /* Dev cards */
-        
-        .dev-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-        
-        .dev-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .dev-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-        }
-        
-        .dev-card img {
-            width: 120px;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 50%;
-            margin-bottom: 1rem;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-        }
-        
-        .dev-card p {
-            font-size: 1.05rem;
-            font-weight: 500;
-            margin: 0;
-            color: var(--text-light);
-        }
-        
-        body.dark .dev-card {
-            background: #064e3b;
-            color: var(--text-dark);
-        }
-    </style>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday June 💗</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: sans-serif;
+
+  background: linear-gradient(135deg, #ffe0ec, #fff0f5);
+
+  color: #a94d70;
+
+  text-align: center;
+
+  min-height: 100vh;
+
+}
+
+.container {
+
+  padding: 35px 18px;
+
+  max-width: 600px;
+
+  margin: auto;
+
+}
+
+h1 {
+
+  color: #e45b91;
+
+  font-size: 35px;
+
+}
+
+.subtitle {
+
+  color: #bd7895;
+
+  margin-bottom: 30px;
+
+}
+
+.card {
+
+  background: rgba(255,255,255,0.85);
+
+  border-radius: 25px;
+
+  padding: 25px;
+
+  margin: 20px 0;
+
+  box-shadow: 0 8px 25px #e9a6c355;
+
+}
+
+button {
+
+  border: none;
+
+  border-radius: 30px;
+
+  padding: 13px 23px;
+
+  background: #f48ab5;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  margin: 8px;
+
+  transition: 0.2s;
+
+}
+
+button:hover {
+
+  background: #e86b9c;
+
+  transform: scale(1.05);
+
+}
+
+.cake {
+
+  font-size: 85px;
+
+  margin: 15px;
+
+}
+
+.hidden {
+
+  display: none;
+
+}
+
+.envelope {
+
+  font-size: 100px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+.envelope:hover {
+
+  transform: scale(1.1);
+
+}
+
+.letter {
+
+  background: #fff8fb;
+
+  border: 2px solid #ffc1d8;
+
+  border-radius: 20px;
+
+  padding: 22px;
+
+  margin-top: 20px;
+
+  text-align: left;
+
+  line-height: 1.9;
+
+  white-space: pre-line;
+
+  animation: appear 0.7s ease;
+
+}
+
+@keyframes appear {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+.gift {
+
+  font-size: 75px;
+
+  cursor: pointer;
+
+}
+
+.footer {
+
+  margin-top: 35px;
+
+  color: #d58aa8;
+
+}
+
+</style>
+
 </head>
 
 <body>
-    <!-- Intro -->
-    <section id="intro" class="active">
-        <div class="intro-box">
-            <img src="6.jpg" alt="Logo">
-            <h2>🌱 ยินดีต้อนรับสู่การเรียนรู้ฮอร์โมนพืช</h2>
-            <p>กรุณาใส่ชื่อของคุณเพื่อเริ่มต้น</p>
-            <input type="text" id="username" placeholder="ใส่ชื่อของคุณ">
-            <button onclick="startSite()">เริ่มเรียนรู้</button>
-        </div>
-    </section>
 
-    <!-- Navbar -->
-    <nav id="navbar" style="display:none;">
-        <h1>🌱 Phytohormones</h1>
-        <ul>
-            <li><a href="#" onclick="showPage('home')">หน้าหลัก</a></li>
-            <li><a href="#" onclick="showPage('hormones')">ฮอร์โมน</a></li>
-            <li><a href="#" onclick="showPage('quiz')">ตอบคำถาม</a></li>
-            <li><a href="#" onclick="showPage('about')">ผู้พัฒนา</a></li>
-        </ul>
-        <button onclick="toggleDark()">Dark Mode</button>
-    </nav>
+<div class="container">
 
-    <!-- Home -->
-    <section id="home" class="hero">
-        <img src="6.jpg" alt="Phytohormones Logo" style="width:180px; height:auto; margin:20px auto; display:block; border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,0.3); background:white; padding:10px;">
-        <h2>🌱 เว็บไซต์เพื่อการศึกษาเรื่องฮอร์โมนพืช</h2>
-        <p id="welcomeText"></p>
-        <p>
-            ฮอร์โมนพืช (Phytohormones) คือสารควบคุมการเจริญเติบโตและการพัฒนาของพืช ตั้งแต่การงอกของเมล็ด การยืดตัวของลำต้น การออกดอก ออกผล ไปจนถึงการตอบสนองต่อสิ่งแวดล้อมต่าง ๆ เว็บไซต์นี้ถูกสร้างขึ้นเพื่อให้คุณได้เรียนรู้
-            <b>5 ฮอร์โมนพืชสำคัญ</b> ได้แก่ ออกซิน, ไซโทไคนิน, จิบเบอเรลลิน, กรดแอบไซซิก (ABA) และเอทิลีน ผ่านข้อมูลที่เข้าใจง่าย พร้อมภาพประกอบและแบบทดสอบท้ายบท
-        </p>
-        <p><b>🌟 เริ่มต้นการเรียนรู้ แล้วค้นพบว่าฮอร์โมนเหล่านี้มีบทบาทสำคัญอย่างไรต่อชีวิตพืชรอบตัวเรา!</b></p>
-    </section>
+  <h1>Happy Birthday June 💗</h1>
 
-    <!-- Hormones -->
-    <section id="hormones">
-        <h2>🌿 ฮอร์โมนพืช</h2>
-        <div id="hormone-overview" class="cards"></div>
-        <div id="hormone-detail"></div>
-    </section>
+  <p class="subtitle">
 
-    <!-- Quiz -->
-    <section id="quiz">
-        <div class="quiz">
-            <h2>📝 แบบทดสอบ</h2>
-            <p id="question"></p>
-            <div id="answers"></div>
-            <div id="result"></div>
-        </div>
-    </section>
+    สุขสันต์วันเกิดนะคนเก่ง ขอให้วันนี้เป็นวันที่พิเศษที่สุด 🎀
 
-    <!-- About -->
-    <section id="about">
-        <h2>👨‍💻 ผู้พัฒนา</h2>
-        <div class="dev-cards">
-            <div class="dev-card">
-                <img src="7.jpg" alt="น.ส.ชวัลรัตน์ นาคเกลี้ยง">
-                <p>น.ส.ชวัลรัตน์ นาคเกลี้ยง</p>
-            </div>
-            <div class="dev-card">
-                <img src="8.jpg" alt="นางสาวนรมน จุลพงศ์">
-                <p>นางสาวนรมน จุลพงศ์</p>
-            </div>
-            <div class="dev-card">
-                <img src="9.jpg" alt="น.ส.ณัฎฐณิชา บุญประเสริฐ">
-                <p>น.ส.ณัฎฐณิชา บุญประเสริฐ</p>
-            </div>
-            <div class="dev-card">
-                <img src="10.jpg" alt="นางสาวสิริมาส ไทยทอง">
-                <p>นางสาวสิริมาส ไทยทอง</p>
-            </div>
-            <div class="dev-card">
-                <img src="12.jpg" alt="นายชาญณรงค์ ประเสริฐ">
-                <p>นายชาญณรงค์ ประเสริฐ</p>
-            </div>
-            <div class="dev-card">
-                <img src="11.jpg" alt="นางสาวชุติกาญจน์ ศักดิ์สง">
-                <p>นางสาวชุติกาญจน์ ศักดิ์สง</p>
-            </div>
-        </div>
-    </section>
+  </p>
 
-    <footer>© 2025 Phytohormones Learning Site — Educational Project</footer>
+  <!-- เค้กวันเกิด -->
 
-    <script>
-        let userName = "";
+  <div class="card">
 
-        function startSite() {
-            const input = document.getElementById("username");
-            if (input.value.trim() === "") {
-                alert("กรุณาใส่ชื่อ");
-                return;
-            }
-            userName = input.value.trim();
-            document.getElementById("intro").style.display = "none";
-            document.getElementById("navbar").style.display = "flex";
-            showPage('home');
-            document.getElementById("welcomeText").innerText = `สวัสดีคุณ ${userName}! ยินดีต้อนรับสู่เว็บไซต์เพื่อการศึกษาเรื่องฮอร์โมนพืช`;
-        }
+    <h2>🎂 Birthday Cake</h2>
 
-        function toggleDark() {
-            document.body.classList.toggle("dark");
-        }
+    <div class="cake" id="cake">🎂</div>
 
-        function showPage(pageId) {
-            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
-            document.getElementById(pageId).classList.add("active");
-            window.scrollTo(0, 0);
-        }
+    <p id="cakeText">มาเป่าเทียนวันเกิดกัน!</p>
 
-        // Hormones data
-        const hormones = {
-            auxin: {
-                name: "Auxin (ออกซิน)",
-                source: "ยอดอ่อนของลำต้นและใบอ่อน, ผลและเมล็ดที่กำลังเจริญ",
-                effect: `- กระตุ้นการยืดตัวของเซลล์ → ทำให้พืชสูงขึ้น<br>- ควบคุมการโค้งงอ (phototropism, gravitropism)<br>- ยับยั้งการเจริญของตาข้าง (apical dominance)<br>- กระตุ้นการออกรากพิเศษ (adventitious root)<br>- ช่วยพัฒนาเนื้อเยื่อท่อลำเลียง`,
-                use: `- ผลิตผง/เจลเร่งราก<br>- ทำให้ผลไม้เกิด parthenocarpy เช่น มะเขือเทศ แตงกวา<br>- ใช้ควบคุมการหลุดร่วงของผล`,
-                color: "#16a34a",
-                icon: "1.png"
-            },
-            cytokinin: {
-                name: "Cytokinin (ไซโทไคนิน)",
-                source: "รากพืช, พบในผลและเมล็ด",
-                effect: `- กระตุ้นการแบ่งเซลล์<br>- กระตุ้นการพัฒนาของตาข้าง<br>- ชะลอการแก่ของใบ<br>- กระตุ้นการขยายตัวของคลอโรพลาสต์`,
-                use: `- เพาะเลี้ยงเนื้อเยื่อร่วมกับออกซิน<br>- ยืดอายุของดอกไม้ตัด<br>- เพิ่มคุณภาพผักผลไม้ → คงสีเขียวนานขึ้น`,
-                color: "#0ea5e9",
-                icon: "2.png"
-            },
-            gibberellin: {
-                name: "Gibberellin (จิบเบอเรลลิน, GA)",
-                source: "เมล็ดงอก, ยอดอ่อน, ใบอ่อน",
-                effect: `- กระตุ้นการยืดตัวของลำต้น<br>- กระตุ้นการงอกของเมล็ด โดยสร้างเอนไซม์อะไมเลส<br>- ช่วยเปลี่ยนระยะ juvenile → adult<br>- กระตุ้นการสร้างดอกในบางชนิด`,
-                use: `- ทำให้ก้านผลไม้ยาว เช่น องุ่น<br>- เร่งการงอกของเมล็ดพักตัว<br>- ทำให้ผลโต (แอปเปิล, ส้ม)<br>- ควบคุมการออกดอกของพืชบางชนิด`,
-                color: "#eab308",
-                icon: "3.jpg"
-            },
-            aba: {
-                name: "Abscisic Acid (กรดแอบไซซิก / ABA)",
-                source: "ใบแก่, ผลสุก, เมล็ด",
-                effect: `- กระตุ้นการปิดปากใบ<br>- กระตุ้นการพักตัวของเมล็ด<br>- ยับยั้งการเจริญเติบโต<br>- เกี่ยวข้องกับการตอบสนองต่อสภาพเครียด`,
-                use: `- ควบคุมไม่ให้เกิด vivipary<br>- ใช้ปรับปรุงพันธุ์พืชให้ทนแล้ง<br>- ใช้ควบคุมการเจริญของพืช`,
-                color: "#ea580c",
-                icon: "4.png"
-            },
-            ethylene: {
-                name: "Ethylene (เอทิลีน)",
-                source: "ผลไม้สุก, เนื้อเยื่อแก่, เมล็ดงอก",
-                effect: `- เร่งการสุกของผลไม้<br>- กระตุ้นการร่วงของใบและผล<br>- กระตุ้นการงอกของเมล็ด<br>- ช่วยต้นอ่อนใต้ดินโค้งงอ (triple response)`,
-                use: `- ใช้ในโกดังเร่งสุก เช่น กล้วย มะม่วง<br>- ควบคุมการออกดอกของสับปะรด<br>- ใช้สังเคราะห์เพื่อควบคุมทิศทางการเจริญ`,
-                color: "#9333ea",
-                icon: "5.jpg"
-            }
-        };
+    <button onclick="blowCake()">เป่าเทียนวันเกิด 🕯️</button>
 
-        const overview = document.getElementById("hormone-overview");
-        Object.keys(hormones).forEach(k => {
-            const c = document.createElement("div");
-            c.className = "card";
-            c.style.borderLeft = `8px solid ${hormones[k].color}`;
-            c.innerHTML = `<img src="${hormones[k].icon}" style="width:60px;height:60px;object-fit:contain;display:block;margin:0 auto 10px;">${hormones[k].name}`;
-            c.onclick = () => showDetail(k);
-            overview.appendChild(c);
-        });
+  </div>
 
-        function showDetail(key) {
-            const h = hormones[key];
-            const d = document.getElementById("hormone-detail");
-            document.getElementById("hormone-overview").style.display = "none";
-            d.style.display = "block";
-            d.innerHTML = `
-        <div class="hormone-card" style="border-left-color:${h.color}">
-          <div class="hormone-icon"><img src="${h.icon}" alt="${h.name}"></div>
-          <h3 style="color:${h.color}">${h.name}</h3>
-          <p><b>📍 แหล่งสร้าง:</b><br>${h.source}</p>
-          <p><b>⚡ ผลของฮอร์โมน:</b><br>${h.effect}</p>
-          <p><b>🛠 การนำไปใช้:</b><br>${h.use}</p>
-          <button class="back-btn" onclick="backToOverview()">⬅ ย้อนกลับ</button>
-        </div>`;
-        }
+  <!-- จดหมายอวยพร -->
 
-        function backToOverview() {
-            document.getElementById("hormone-detail").style.display = "none";
-            document.getElementById("hormone-overview").style.display = "grid";
-        }
+  <div class="card">
 
-        // Quiz
-        const quizData = [{
-            q: "ฮอร์โมนใดช่วยให้ผลไม้สุก?",
-            a: ["Auxin", "Cytokinin", "Ethylene", "ABA"],
-            c: "Ethylene"
-        }, {
-            q: "ฮอร์โมนใดควบคุมการยืดตัวของเซลล์?",
-            a: ["Auxin", "ABA", "Gibberellin", "Cytokinin"],
-            c: "Auxin"
-        }, {
-            q: "ฮอร์โมนใดชะลอการแก่ของใบ?",
-            a: ["ABA", "Cytokinin", "Auxin", "Ethylene"],
-            c: "Cytokinin"
-        }, {
-            q: "ฮอร์โมนใดช่วยให้ก้านองุ่นยาว?",
-            a: ["ABA", "Gibberellin", "Auxin", "Cytokinin"],
-            c: "Gibberellin"
-        }, {
-            q: "ฮอร์โมนใดควบคุมการปิดปากใบ?",
-            a: ["Auxin", "Cytokinin", "ABA", "Ethylene"],
-            c: "ABA"
-        }, {
-            q: "ฮอร์โมนใดเกี่ยวข้องกับ apical dominance?",
-            a: ["Auxin", "Gibberellin", "ABA", "Cytokinin"],
-            c: "Auxin"
-        }, {
-            q: "ABA มีบทบาทเด่นด้านใด?",
-            a: ["เร่งการยืดตัว", "กระตุ้นการปิดปากใบ", "ชะลอการแก่", "เร่งสุก"],
-            c: "กระตุ้นการปิดปากใบ"
-        }, {
-            q: "Cytokinin มีผลตรงข้ามกับฮอร์โมนใด?",
-            a: ["Auxin", "Ethylene", "ABA", "Gibberellin"],
-            c: "Auxin"
-        }, {
-            q: "Ethylene ใช้ควบคุมการออกดอกของพืชชนิดใด?",
-            a: ["มะม่วง", "กล้วย", "สับปะรด", "แตงกวา"],
-            c: "สับปะรด"
-        }, {
-            q: "Gibberellin มีบทบาทใด?",
-            a: ["เร่งงอกเมล็ด", "ควบคุมการปิดปากใบ", "ทำให้ใบแก่ช้า", "เร่งสุกผลไม้"],
-            c: "เร่งงอกเมล็ด"
-        }];
-        let current = 0,
-            score = 0,
-            startTime = 0;
-        const qEl = document.getElementById("question"),
-            aDiv = document.getElementById("answers"),
-            rDiv = document.getElementById("result");
+    <h2>💌 ข้อความพิเศษ</h2>
 
-        function loadQ() {
-            if (current === 0) startTime = Date.now();
-            const q = quizData[current];
-            qEl.innerText = `${userName} รู้ไหมว่า... ${q.q}`;
-            aDiv.innerHTML = "";
-            rDiv.innerHTML = "";
-            q.a.forEach(opt => {
-                const b = document.createElement("button");
-                b.innerText = opt;
-                b.onclick = () => checkA(opt);
-                aDiv.appendChild(b);
-            });
-        }
+    <p>มีจดหมายเล็ก ๆ อยากให้ลองเปิดอ่านดูนะ</p>
 
-        function checkA(ans) {
-            if (ans === quizData[current].c) {
-                score++;
-                rDiv.innerHTML = `✅ ถูกต้อง!`;
-                setTimeout(() => {
-                    current++;
-                    if (current < quizData.length) loadQ();
-                    else endQuiz();
-                }, 800);
-            } else {
-                rDiv.innerHTML = `❌ คำตอบที่ถูกคือ: ${quizData[current].c}<br><button onclick="nextQ()">ถัดไป</button>`;
-            }
-        }
+    <div class="envelope" onclick="openLetter()">
 
-        function nextQ() {
-            current++;
-            if (current < quizData.length) {
-                loadQ();
-            } else endQuiz();
-        }
+      💌
 
-        function endQuiz() {
-            const timeSec = Math.floor((Date.now() - startTime) / 1000);
-            const percent = Math.round((score / quizData.length) * 100);
-            let msg = "";
-            if (score < 5) msg = "พยายามอีกหน่อยนะ ✨";
-            else if (score < 7) msg = "เก่งมาก ผ่านครึ่งทางแล้ว 👍";
-            else if (score < 10) msg = "ใกล้เต็มแล้ว พยายามอีกนิด! 🚀";
-            else msg = "สุดยอดดด! ได้เต็มเลย 🎉";
-            qEl.innerText = "จบแบบทดสอบ";
-            aDiv.innerHTML = "";
-            rDiv.innerHTML = `คุณทำถูก ${score}/${quizData.length} ข้อ<br>คิดเป็น ${percent}%<br>ใช้เวลา ${timeSec} วินาที<br><b>${msg}</b>`;
-        }
-        loadQ();
-    </script>
+    </div>
+
+    <p id="envelopeText">กดที่ซองจดหมายเพื่อเปิด</p>
+
+    <div id="letter" class="letter hidden">
+
+สุขสันต์วันเกิดน่ะ ขอให้ปีนี้เปนปีที่มาความสุขมากๆเลยนะ คิดฝันอะไรก้ขอให้ได้ดั่งใจหวังนะถึงแม้ปีที่ผ่านมาอาจมีเรื่องให้เสียใจ ทุกใจไปบ้างแต่ก้ผ่านมันมาได้ ปีที่18ก้ขอให้มีแต่เรื่องดีๆเข้ามานะ โตแล้วไม่ใช่เด้กแล้วนะ ก้อยากให้ดูแลตัวเองดีๆด้วย เรื่องมหาลัยก้ให้เปนไปดั่งที่หวังนะ พรในปีนี้เราตั้งใจทำมากๆเลยนะ ไม่เคยทำแบบนี้ให้ใคร ฝากถึงคนรับ
+
+สุดท้ายนี้ก้ขอให้เปนสิบแปดปีที่ดีน่ะสิ่งที่เพิ่มมาในปีนี้คือมีตัวทำให้ปวดหัวเพิ่มมาตัวนึง ิิ
+
+🩷🩷🩷🩷🩷🩷
+
+    </div>
+
+  </div>
+
+  <!-- ของขวัญ -->
+
+  <div class="card">
+
+    <h2>🎁 A Little Surprise</h2>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <p id="giftText">มีของขวัญซ่อนอยู่ กดดูสิ!</p>
+
+  </div>
+
+  <div class="footer">
+
+    Made with love 💗 For June
+
+  </div>
+
+</div>
+
+<script>
+
+function blowCake() {
+
+  document.getElementById("cake").innerHTML = "🎂✨";
+
+  document.getElementById("cakeText").innerHTML =
+
+    "เย้! ขอให้คำอธิษฐานเป็นจริงทุกอย่างเลยนะ 💗";
+
+}
+
+function openLetter() {
+
+  const letter = document.getElementById("letter");
+
+  letter.classList.toggle("hidden");
+
+  document.getElementById("envelopeText").innerHTML =
+
+    letter.classList.contains("hidden")
+
+    ? "กดที่ซองจดหมายเพื่อเปิด"
+
+    : "จดหมายพิเศษสำหรับจูน 💗";
+
+}
+
+function openGift() {
+
+  document.getElementById("giftText").innerHTML =
+
+    "🎉 ของขวัญที่ดีที่สุดคือการได้เห็นจูนมีความสุขในทุก ๆ วันนะ! 💗";
+
+}
+
+</script>
+
 </body>
 
 </html>
