@@ -34,6 +34,8 @@ body {
 
   min-height: 100vh;
 
+  overflow-x: hidden;
+
 }
 
 .container {
@@ -64,7 +66,7 @@ h1 {
 
 .card {
 
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.88);
 
   border-radius: 25px;
 
@@ -106,17 +108,159 @@ button:hover {
 
 }
 
-.cake {
+button:disabled {
 
-  font-size: 85px;
+  opacity: 0.6;
 
-  margin: 15px;
+  cursor: default;
 
 }
 
-.hidden {
+.birthday-cake {
 
-  display: none;
+  position: relative;
+
+  font-size: 85px;
+
+  margin: 25px auto;
+
+}
+
+.flame {
+
+  display: inline-block;
+
+  animation: flicker 0.5s infinite alternate;
+
+}
+
+.flame.off {
+
+  animation: extinguish 0.8s forwards;
+
+}
+
+@keyframes flicker {
+
+  from {
+
+    transform: scale(1) rotate(-5deg);
+
+  }
+
+  to {
+
+    transform: scale(1.15) rotate(5deg);
+
+  }
+
+}
+
+@keyframes extinguish {
+
+  to {
+
+    opacity: 0;
+
+    transform: translateY(-25px) scale(0);
+
+  }
+
+}
+
+.smoke {
+
+  position: absolute;
+
+  top: -20px;
+
+  left: 50%;
+
+  font-size: 28px;
+
+  opacity: 0;
+
+}
+
+.smoke.show {
+
+  animation: smokeUp 2s forwards;
+
+}
+
+@keyframes smokeUp {
+
+  0% {
+
+    opacity: 0;
+
+    transform: translateY(0);
+
+  }
+
+  30% {
+
+    opacity: 0.7;
+
+  }
+
+  100% {
+
+    opacity: 0;
+
+    transform: translateY(-65px);
+
+  }
+
+}
+
+.wish {
+
+  opacity: 0;
+
+  transform: translateY(20px);
+
+  transition: 1s;
+
+  color: #e45b91;
+
+  font-size: 25px;
+
+}
+
+.wish.show {
+
+  opacity: 1;
+
+  transform: translateY(0);
+
+}
+
+.particle {
+
+  position: fixed;
+
+  bottom: -30px;
+
+  font-size: 24px;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+  animation: floatUp 3s ease-out forwards;
+
+}
+
+@keyframes floatUp {
+
+  to {
+
+    transform: translateY(-100vh) rotate(360deg);
+
+    opacity: 0;
+
+  }
 
 }
 
@@ -158,6 +302,12 @@ button:hover {
 
 }
 
+.hidden {
+
+  display: none;
+
+}
+
 @keyframes appear {
 
   from {
@@ -184,11 +334,21 @@ button:hover {
 
   cursor: pointer;
 
+  transition: 0.3s;
+
+}
+
+.gift:hover {
+
+  transform: rotate(-10deg) scale(1.1);
+
 }
 
 .footer {
 
   margin-top: 35px;
+
+  padding-bottom: 25px;
 
   color: #d58aa8;
 
@@ -206,7 +366,7 @@ button:hover {
 
   <p class="subtitle">
 
-    สุขสันต์วันเกิดนะคนเก่ง ขอให้วันนี้เป็นวันที่พิเศษที่สุด 🎀
+    สุขสันต์วันเกิดนะ ขอให้วันนี้เป็นวันที่พิเศษที่สุด 🎀
 
   </p>
 
@@ -216,11 +376,29 @@ button:hover {
 
     <h2>🎂 Birthday Cake</h2>
 
-    <div class="cake" id="cake">🎂</div>
+    <div class="birthday-cake">
 
-    <p id="cakeText">มาเป่าเทียนวันเกิดกัน!</p>
+      <span id="flame" class="flame">🕯️</span>
 
-    <button onclick="blowCake()">เป่าเทียนวันเกิด 🕯️</button>
+      <span id="smoke" class="smoke">☁️</span>
+
+      <div>🎂</div>
+
+    </div>
+
+    <p id="cakeText">มาอธิษฐานแล้วเป่าเทียนกัน!</p>
+
+    <button id="blowButton" onclick="blowCake()">
+
+      เป่าเทียนวันเกิด 💨
+
+    </button>
+
+    <h2 id="wish" class="wish">
+
+      สุขสันต์วันเกิดนะจูน! 🎉💗
+
+    </h2>
 
   </div>
 
@@ -238,11 +416,13 @@ button:hover {
 
     </div>
 
-    <p id="envelopeText">กดที่ซองจดหมายเพื่อเปิด</p>
+    <p id="envelopeText">
 
-    <div id="letter" class="letter hidden">
+      กดที่ซองจดหมายเพื่อเปิด
 
-สุขสันต์วันเกิดน่ะ ขอให้ปีนี้เปนปีที่มาความสุขมากๆเลยนะ คิดฝันอะไรก้ขอให้ได้ดั่งใจหวังนะถึงแม้ปีที่ผ่านมาอาจมีเรื่องให้เสียใจ ทุกใจไปบ้างแต่ก้ผ่านมันมาได้ ปีที่18ก้ขอให้มีแต่เรื่องดีๆเข้ามานะ โตแล้วไม่ใช่เด้กแล้วนะ ก้อยากให้ดูแลตัวเองดีๆด้วย เรื่องมหาลัยก้ให้เปนไปดั่งที่หวังนะ พรในปีนี้เราตั้งใจทำมากๆเลยนะ ไม่เคยทำแบบนี้ให้ใคร ฝากถึงคนรับ
+    </p>
+
+    <div id="letter" class="letter hidden">สุขสันต์วันเกิดน่ะ ขอให้ปีนี้เปนปีที่มาความสุขมากๆเลยนะ คิดฝันอะไรก้ขอให้ได้ดั่งใจหวังนะถึงแม้ปีที่ผ่านมาอาจมีเรื่องให้เสียใจ ทุกใจไปบ้างแต่ก้ผ่านมันมาได้ ปีที่18ก้ขอให้มีแต่เรื่องดีๆเข้ามานะ โตแล้วไม่ใช่เด้กแล้วนะ ก้อยากให้ดูแลตัวเองดีๆด้วย เรื่องมหาลัยก้ให้เปนไปดั่งที่หวังนะ พรในปีนี้เราตั้งใจทำมากๆเลยนะ ไม่เคยทำแบบนี้ให้ใคร ฝากถึงคนรับ
 
 สุดท้ายนี้ก้ขอให้เปนสิบแปดปีที่ดีน่ะสิ่งที่เพิ่มมาในปีนี้คือมีตัวทำให้ปวดหัวเพิ่มมาตัวนึง ิิ
 
@@ -258,9 +438,17 @@ button:hover {
 
     <h2>🎁 A Little Surprise</h2>
 
-    <div class="gift" onclick="openGift()">🎁</div>
+    <div class="gift" onclick="openGift()">
 
-    <p id="giftText">มีของขวัญซ่อนอยู่ กดดูสิ!</p>
+      🎁
+
+    </div>
+
+    <p id="giftText">
+
+      มีของขวัญซ่อนอยู่ กดดูสิ!
+
+    </p>
 
   </div>
 
@@ -274,25 +462,91 @@ button:hover {
 
 <script>
 
+// แอนิเมชันเป่าเทียน
+
 function blowCake() {
 
-  document.getElementById("cake").innerHTML = "🎂✨";
+  const flame = document.getElementById("flame");
 
-  document.getElementById("cakeText").innerHTML =
+  const smoke = document.getElementById("smoke");
 
-    "เย้! ขอให้คำอธิษฐานเป็นจริงทุกอย่างเลยนะ 💗";
+  const wish = document.getElementById("wish");
+
+  const button = document.getElementById("blowButton");
+
+  const cakeText = document.getElementById("cakeText");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+
+  cakeText.innerHTML = "ฟู่ววว... 💨";
+
+  flame.classList.add("off");
+
+  setTimeout(() => {
+
+    smoke.classList.add("show");
+
+  }, 400);
+
+  setTimeout(() => {
+
+    cakeText.innerHTML = "อธิษฐานสำเร็จแล้วนะ ✨";
+
+    wish.classList.add("show");
+
+    createHearts();
+
+  }, 1200);
 
 }
+
+// หัวใจและพลุกระดาษลอย
+
+function createHearts() {
+
+  const emojis = ["💗", "💕", "🎉", "✨", "💖", "🌸"];
+
+  for (let i = 0; i < 35; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.textContent =
+
+      emojis[Math.floor(Math.random() * emojis.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+
+    particle.style.animationDelay =
+
+      Math.random() * 1.5 + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+
+      particle.remove();
+
+    }, 4500);
+
+  }
+
+}
+
+// เปิดและปิดจดหมาย
 
 function openLetter() {
 
   const letter = document.getElementById("letter");
 
+  const text = document.getElementById("envelopeText");
+
   letter.classList.toggle("hidden");
 
-  document.getElementById("envelopeText").innerHTML =
-
-    letter.classList.contains("hidden")
+  text.innerHTML = letter.classList.contains("hidden")
 
     ? "กดที่ซองจดหมายเพื่อเปิด"
 
@@ -300,9 +554,13 @@ function openLetter() {
 
 }
 
+// เปิดของขวัญ
+
 function openGift() {
 
-  document.getElementById("giftText").innerHTML =
+  const giftText = document.getElementById("giftText");
+
+  giftText.innerHTML =
 
     "🎉 ของขวัญที่ดีที่สุดคือการได้เห็นจูนมีความสุขในทุก ๆ วันนะ! 💗";
 
